@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ms"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260708-01-ba9fa57"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bijak Matematik</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/0179d719c431a79e.data_sdk.js" integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="></script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .screen { display: none; }
+    .screen.active { display: flex; }
+    @keyframes slideIn { 0%{transform:scale(0.85);opacity:0} 100%{transform:scale(1);opacity:1} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .float-anim { animation: float 3s ease-in-out infinite; }
+    .firework { position: fixed; pointer-events: none; z-index: 9999; }
+    .firework-particle { position: absolute; width: 8px; height: 8px; border-radius: 50%; animation: explode 1s ease-out forwards; }
+    @keyframes explode { 0%{transform:translate(0,0) scale(1);opacity:1} 100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0} }
+    .drag-item { cursor: grab; user-select: none; touch-action: none; }
+    .drag-item:active { cursor: grabbing; }
+    .drop-zone { min-height: 50px; border: 3px dashed #f472b6; border-radius: 16px; transition: all 0.2s; }
+    .drop-zone.over { border-color: #22c55e; background: #f0fdf4; }
+    .wrong-flash { animation: wrongFlash 0.6s ease; }
+    @keyframes wrongFlash { 0%,100%{background:inherit} 50%{background:#fecaca} }
+    .game-card { background: #fffbeb; border: 3px solid #f9a8d4; border-radius: 20px; }
+    .answer-btn { background: #fff; border: 3px solid #f9a8d4; border-radius: 14px; font-weight: 700; font-size: 1.5rem; padding: 0.75rem 1.5rem; min-width: 70px; transition: all 0.15s; }
+    .answer-btn:hover { background: #fce7f3; transform: scale(1.05); }
+    .answer-btn:active { transform: scale(0.95); }
+    .answer-btn.wrong-flash { border-color: #ef4444; }
+    .pink-header { background: linear-gradient(135deg, #ec4899, #f472b6); border-radius: 0 0 24px 24px; color: #fff; padding: 12px 20px; }
+    .leaderboard-row { transition: all 0.3s ease; }
+    .leaderboard-row:hover { transform: translateX(4px); }
+    .subject-box {
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 4px solid transparent;
+    }
+    .subject-box:hover { transform: scale(1.05); border-color: #ec4899; box-shadow: 0 8px 30px rgba(236,72,153,0.3); }
+    .subject-box:active { transform: scale(0.95); }
+    @keyframes bounceIn { 0%{transform:scale(0);opacity:0} 60%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+    .subject-box { animation: bounceIn 0.4s ease forwards; opacity: 0; }
+    .subject-box:nth-child(1){animation-delay:0.05s}
+    .subject-box:nth-child(2){animation-delay:0.1s}
+    .subject-box:nth-child(3){animation-delay:0.15s}
+    .subject-box:nth-child(4){animation-delay:0.2s}
+    .subject-box:nth-child(5){animation-delay:0.25s}
+    .subject-box:nth-child(6){animation-delay:0.3s}
+  </style>
+  <script src="/_sdk/0b3af1c300e720aa.resizing_sdk.js" type="text/javascript" integrity="sha512-nX1P6oXZmEY5wCI2lUVg3BwKu1cr0yi+ZpXgZ0Yn90vkSwvpmyzBMvOyD6VLJUtBwFI2dSrw1b6OvORxSggw3w=="></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen w-full overflow-x-hidden" style="background: rgb(255, 241, 242);"><!-- WELCOME SCREEN -->
+  <div id="welcome-screen" class="screen active flex-col items-center justify-center min-h-screen w-full p-4 bg-gradient-to-br from-pink-200 via-pink-100 to-fuchsia-100">
+   <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl p-8 text-center space-y-5 border-4 border-pink-300">
+    <div class="float-anim">
+     <h1 data-template-id="game-title" class="canva-text text-4xl font-black" style="color: rgb(190, 24, 93); font-weight: 900; font-style: normal; font-size: 32px;">🧮 Bijak Matematik</h1>
+    </div>
+    <p data-template-id="game-subtitle" class="canva-text text-lg" style="color: rgb(157, 23, 77); font-weight: 700; font-style: normal; font-size: 16px;">Belajar nombor sambil kira buah yang comel — 10 soalan cepat!</p>
+    <div class="space-y-4 text-left">
+     <div><label data-template-id="label-name" class="canva-text block font-semibold mb-1" for="student-name" style="color: rgb(190, 24, 93); font-weight: 600; font-style: normal; font-size: 16px;">Nama Murid:</label> <input id="student-name" type="text" class="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-500 outline-none text-lg bg-pink-50/50" placeholder="Nama murid">
+     </div>
+     <div><label data-template-id="label-timer" class="canva-text block font-semibold mb-1" for="timer-input" style="color: rgb(190, 24, 93); font-weight: 600; font-style: normal; font-size: 16px;">Masa Tamat:</label> <select id="timer-input" class="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-500 outline-none text-lg bg-pink-50/50"> <option value="30">30 saat</option><option value="60">60 saat</option><option value="90">90 saat</option> </select>
+     </div>
+     <div><label data-template-id="label-level" class="canva-text block font-semibold mb-1" for="level-input" style="color: rgb(190, 24, 93); font-weight: 600; font-style: normal; font-size: 16px;">Tahap:</label> <select id="level-input" class="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-500 outline-none text-lg bg-pink-50/50"> <option value="1">Bijak Matematik 1 (1-10)</option><option value="2">Bijak Matematik 2 (1-20)</option><option value="3">Bijak Matematik 3&amp;4 (1-50)</option> </select>
+     </div>
+    </div><button data-template-id="next-button" class="canva-button w-full py-4 rounded-xl text-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="goToSubjects()" style="background: linear-gradient(135deg, rgb(236, 72, 153), rgb(244, 63, 94)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">➡️ Pilih Subjek</button> <button data-template-id="leaderboard-btn" class="canva-button w-full py-3 rounded-xl text-lg font-bold hover:scale-105 transition-transform" onclick="showLeaderboard()" style="background: linear-gradient(135deg, rgb(245, 158, 11), rgb(239, 68, 68)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">🏆 Papan Pendahulu</button>
+   </div>
+  </div><!-- SUBJECT SELECTION SCREEN -->
+  <div id="subject-screen" class="screen flex-col items-center justify-center min-h-screen w-full p-4 bg-gradient-to-br from-pink-200 via-pink-100 to-fuchsia-100">
+   <div class="max-w-lg w-full bg-white rounded-3xl shadow-2xl p-6 space-y-5 border-4 border-pink-300" style="animation:slideIn 0.4s ease">
+    <div class="text-center">
+     <h2 data-template-id="subject-title" class="canva-text text-2xl font-black" style="color: rgb(190, 24, 93); font-weight: 900; font-style: normal; font-size: 24px;">📚 Pilih Subjek</h2>
+     <p data-template-id="subject-desc" class="canva-text mt-1" style="color: rgb(157, 23, 77); font-weight: 700; font-style: normal; font-size: 16px;">Tekan kotak untuk mula bermain!</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+     <div class="subject-box bg-gradient-to-br from-red-100 to-red-200" onclick="selectSubject('nombor')">
+      <div class="text-5xl mb-2">
+       🔢
+      </div>
+      <p data-template-id="sub-nombor" class="canva-text font-bold" style="color: rgb(153, 27, 27); font-weight: 700; font-style: normal; font-size: 16px;">Kenali Nombor</p>
+     </div>
+     <div class="subject-box bg-gradient-to-br from-yellow-100 to-amber-200" onclick="selectSubject('tambah')">
+      <div class="text-5xl mb-2">
+       ➕
+      </div>
+      <p data-template-id="sub-tambah" class="canva-text font-bold" style="color: rgb(146, 64, 14); font-weight: 700; font-style: normal; font-size: 16px;">Operasi Tambah</p>
+     </div>
+     <div class="subject-box bg-gradient-to-br from-blue-100 to-blue-200" onclick="selectSubject('tolak')">
+      <div class="text-5xl mb-2">
+       ➖
+      </div>
+      <p data-template-id="sub-tolak" class="canva-text font-bold" style="color: rgb(30, 64, 175); font-weight: 700; font-style: normal; font-size: 16px;">Operasi Tolak</p>
+     </div>
+     <div class="subject-box bg-gradient-to-br from-green-100 to-emerald-200" onclick="selectSubject('masa')">
+      <div class="text-5xl mb-2">
+       🕐
+      </div>
+      <p data-template-id="sub-masa" class="canva-text font-bold" style="color: rgb(6, 95, 70); font-weight: 700; font-style: normal; font-size: 16px;">Masa</p>
+     </div>
+     <div class="subject-box bg-gradient-to-br from-purple-100 to-purple-200" onclick="selectSubject('wang')">
+      <div class="text-5xl mb-2">
+       💰
+      </div>
+      <p data-template-id="sub-wang" class="canva-text font-bold" style="color: rgb(107, 33, 168); font-weight: 700; font-style: normal; font-size: 16px;">Wang</p>
+     </div>
+     <div class="subject-box bg-gradient-to-br from-orange-100 to-orange-200" onclick="selectSubject('bentuk')">
+      <div class="text-5xl mb-2">
+       🔺
+      </div>
+      <p data-template-id="sub-bentuk" class="canva-text font-bold" style="color: rgb(154, 52, 18); font-weight: 700; font-style: normal; font-size: 16px;">Bentuk</p>
+     </div>
+    </div><button data-template-id="back-welcome-btn" class="canva-button w-full py-3 rounded-xl text-lg font-bold hover:scale-105 transition-transform" onclick="showScreen('welcome-screen')" style="background: linear-gradient(135deg, rgb(107, 114, 128), rgb(75, 85, 99)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">← Kembali</button>
+   </div>
+  </div><!-- GAME SCREEN -->
+  <div id="game-screen" class="screen flex-col min-h-screen w-full bg-gradient-to-b from-pink-100 to-pink-50">
+   <header class="pink-header flex items-center justify-between">
+    <div class="flex items-center gap-2"><span class="text-lg">👤</span><span id="player-name" class="font-bold text-white"></span>
+    </div>
+    <div class="flex items-center gap-1 bg-white/20 px-3 py-1 rounded-full"><span id="level-display" class="font-bold text-sm text-white"></span>
+    </div>
+    <div class="flex items-center gap-1"><span id="star-count" class="text-xl font-black text-yellow-200">0</span><span class="text-xl">⭐</span>
+    </div>
+   </header>
+   <div class="flex items-center justify-between px-5 py-2">
+    <div class="flex items-center gap-2 text-pink-600 font-bold text-sm"><i data-lucide="clock" class="w-4 h-4"></i><span id="timer-display">00:30</span>
+    </div><span id="question-num" class="font-bold text-pink-600 text-sm bg-pink-100 px-3 py-1 rounded-full border border-pink-200">1/10</span>
+   </div>
+   <div class="px-5 pb-2">
+    <div class="bg-pink-200/60 rounded-full h-3 w-full shadow-inner">
+     <div id="progress-bar" class="bg-gradient-to-r from-pink-500 to-fuchsia-500 h-3 rounded-full transition-all" style="width:0%"></div>
+    </div>
+   </div>
+   <main id="question-area" class="flex-1 flex flex-col items-center justify-center p-4 max-w-lg mx-auto w-full"></main>
+   <div id="feedback-container" class="fixed inset-0 pointer-events-none flex items-center justify-center z-50"></div>
+  </div><!-- RESULT SCREEN -->
+  <div id="result-screen" class="screen flex-col items-center justify-center min-h-screen w-full p-4 bg-gradient-to-br from-pink-200 via-pink-100 to-fuchsia-100">
+   <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl p-8 text-center space-y-5 border-4 border-pink-300" style="animation:slideIn 0.5s ease">
+    <div class="text-5xl float-anim">
+     🎉
+    </div>
+    <h2 data-template-id="result-title" class="canva-text text-3xl font-black" style="color: rgb(190, 24, 93); font-weight: 900; font-style: normal; font-size: 28px;">🎉 Tahniah!</h2>
+    <p id="result-name" class="text-xl font-semibold text-pink-700"></p>
+    <p id="result-score" class="text-lg text-gray-600"></p><button data-template-id="play-again-btn" class="canva-button w-full py-4 rounded-xl text-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="resetGame()" style="background: linear-gradient(135deg, rgb(236, 72, 153), rgb(244, 63, 94)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">🔄 Main Lagi</button> <button data-template-id="result-leaderboard-btn" class="canva-button w-full py-3 rounded-xl text-lg font-bold hover:scale-105 transition-transform" onclick="showLeaderboard()" style="background: linear-gradient(135deg, rgb(245, 158, 11), rgb(239, 68, 68)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">🏆 Papan Pendahulu</button>
+   </div>
+  </div><!-- LEADERBOARD SCREEN -->
+  <div id="leaderboard-screen" class="screen flex-col items-center justify-center min-h-screen w-full p-4 bg-gradient-to-br from-pink-200 via-pink-100 to-fuchsia-100">
+   <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl p-6 space-y-4 border-4 border-pink-300" style="animation:slideIn 0.4s ease">
+    <div class="text-center">
+     <h2 data-template-id="leaderboard-title" class="canva-text text-2xl font-black" style="color: rgb(190, 24, 93); font-weight: 900; font-style: normal; font-size: 24px;">🏆 Papan Pendahulu</h2>
+    </div>
+    <div id="leaderboard-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+    <p id="leaderboard-empty" class="text-center text-gray-400 py-8 hidden">Tiada rekod lagi.</p><button data-template-id="back-btn" class="canva-button w-full py-3 rounded-xl text-lg font-bold hover:scale-105 transition-transform" onclick="showScreen('welcome-screen')" style="background: linear-gradient(135deg, rgb(107, 114, 128), rgb(75, 85, 99)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">← Kembali</button>
+   </div>
+  </div>
+  <div id="firework-container"></div>
+  <script src="/_sdk/0754dd8df9d57b49.editing_sdk.js" integrity="sha512-yvKoMK4Ofz067LVljR1M05H+IiYMlPeB85tq/r60nkBNxvzYXf2rquTC3ObXq4eufSZVQ6Z6qWfK1GFj0HTO4w=="></script>
+  <script>
+let state={name:'',timer:300,level:1,subject:'nombor',stars:0,current:0,questions:[],timerInterval:null,timeLeft:0};
+let allScores=[];
+const dataHandler={onDataChanged(data){allScores=data;renderLeaderboard();}};
+async function initSDK(){const r=await window.dataSdk.init(dataHandler);if(!r.isOk)console.error('SDK init failed');}
+initSDK();
+
+function renderLeaderboard(){
+    const list=document.getElementById('leaderboard-list');
+    const empty=document.getElementById('leaderboard-empty');
+    const sorted=[...allScores].sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,10);
+    if(sorted.length===0){list.innerHTML='';empty.classList.remove('hidden');return;}
+    empty.classList.add('hidden');
+    const medals=['🥇','🥈','🥉'];
+    list.innerHTML=sorted.map((s,i)=>{
+        const medal=i<3?medals[i]:`<span class="text-gray-400 font-bold">${i+1}</span>`;
+        return `<div class="leaderboard-row flex items-center gap-3 p-3 rounded-xl bg-pink-50 border-2 border-pink-200">
+            <span class="text-2xl w-8 text-center">${medal}</span>
+            <div class="flex-1 min-w-0"><p class="font-bold text-pink-800 truncate">${s.player_name||'—'}</p><p class="text-xs text-gray-500">${s.subject||''} • ${s.level||''}</p></div>
+            <span class="font-black text-lg text-pink-600">${s.score||0}/10</span>
+        </div>`;
+    }).join('');
+}
+function showLeaderboard(){showScreen('leaderboard-screen');renderLeaderboard();}
+
+function goToSubjects(){
+    const name=document.getElementById('student-name').value.trim();
+    if(!name){document.getElementById('student-name').focus();return;}
+    state.name=name;
+    state.timer=parseInt(document.getElementById('timer-input').value);
+    state.level=parseInt(document.getElementById('level-input').value);
+    showScreen('subject-screen');
+}
+
+function selectSubject(sub){
+    state.subject=sub;
+    state.stars=0;state.current=0;
+    state.questions=generateQuestions();
+    state.timeLeft=state.timer;
+    showScreen('game-screen');
+    document.getElementById('player-name').textContent=state.name;
+    const levelNames={1:'Tahap 1/6',2:'Tahap 2/6',3:'Tahap 3/6'};
+    document.getElementById('level-display').textContent=levelNames[state.level]||'';
+    updateStars();
+    if(state.timer>0)startTimer();else document.getElementById('timer-display').textContent='∞';
+    showQuestion();
+    lucide.createIcons();
+}
+
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=rand(0,i);[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+function getMax(){return state.level===1?10:state.level===2?20:50;}
+
+const shapes=['🔵 Bulatan','🟥 Segi Empat','🔺 Segi Tiga','⬟ Segi Lima','⬡ Segi Enam','💎 Berlian'];
+const coins=[1,5,10,20,50];
+const emojis=['🍎','🌟','🐱','🎈','🌈','🐶','🍌','🚗','🌻','🦋'];
+
+function generateQuestions(){
+    const qs=[];const max=getMax();const sub=state.subject;
+    for(let i=0;i<10;i++){
+        const mechanic=i%4;const type=i%3;
+        let q=null;
+        if(sub==='nombor')q=genNombor(max,mechanic,type);
+        else if(sub==='tambah')q=genTambah(max,mechanic,type);
+        else if(sub==='tolak')q=genTolak(max,mechanic,type);
+        else if(sub==='masa')q=genMasa(mechanic,type);
+        else if(sub==='wang')q=genWang(max,mechanic,type);
+        else q=genBentuk(mechanic,type);
+        qs.push(q);
+    }
+    return shuffle(qs);
+}
+function genNombor(max,m,t){
+    const n=rand(1,max);const emoji=emojis[rand(0,emojis.length-1)];
+    if(m===0)return{type:t,prompt:`Berapa banyak ${emoji} ?<br><span class="text-4xl tracking-widest">${emoji.repeat(n)}</span>`,answer:String(n),options:genOpts(n,max)};
+    else if(m===1)return{type:t,prompt:`Pilih nombor <span class="text-5xl font-black text-pink-600">${n}</span>`,answer:String(n),options:genOpts(n,max)};
+    else if(m===2){const start=Math.max(1,n-2);return{type:2,prompt:`Lengkapkan: ${start}, ${start+1}, ?, ${start+3}`,answer:String(start+2),options:genOpts(start+2,max)};}
+    else{const n2=rand(1,max);return{type:t,prompt:`Mana lebih besar?<br><span class="text-4xl font-black text-pink-600">${n} &nbsp; ${n2}</span>`,answer:String(Math.max(n,n2)),options:shuffle([String(n),String(n2)])};}
+}
+function genTambah(max,m,t){
+    const a=rand(1,Math.floor(max/2));const b=rand(1,Math.floor(max/2));const ans=a+b;
+    if(m===0)return{type:t,prompt:`${'🍎'.repeat(a)} + ${'🍎'.repeat(b)} = ?`,answer:String(ans),options:genOpts(ans,max)};
+    if(m===1)return{type:t,prompt:`${a} + ${b} = ?`,answer:String(ans),options:genOpts(ans,max)};
+    if(m===2)return{type:2,prompt:`${a} + ___ = ${ans}`,answer:String(b),options:genOpts(b,max)};
+    return{type:t,prompt:`Jumlahkan: ${a} + ${b}`,answer:String(ans),options:genOpts(ans,max)};
+}
+function genTolak(max,m,t){
+    const a=rand(2,max);const b=rand(1,a);const ans=a-b;
+    if(m===0)return{type:t,prompt:`${'🌟'.repeat(a)} tolak ${'🌟'.repeat(b)} = ?`,answer:String(ans),options:genOpts(ans,max)};
+    if(m===1)return{type:t,prompt:`${a} - ${b} = ?`,answer:String(ans),options:genOpts(ans,max)};
+    if(m===2)return{type:2,prompt:`${a} - ___ = ${ans}`,answer:String(b),options:genOpts(b,max)};
+    return{type:t,prompt:`Kurangkan: ${a} - ${b}`,answer:String(ans),options:genOpts(ans,max)};
+}
+function genMasa(m,t){
+    const h=rand(1,12);
+    if(m<=1)return{type:t,prompt:`🕐 Pukul berapa? Jarum panjang di 12, jarum pendek di ${h}`,answer:`${h}:00`,options:shuffle([`${h}:00`,`${(h%12)+1}:00`,`${(h%12)+2}:00`])};
+    if(m===2)return{type:2,prompt:`Jam menunjukkan pukul ___:00 (jarum pendek di ${h})`,answer:String(h),options:genOpts(h,12)};
+    return{type:t,prompt:`Pagi atau malam? Pukul ${h}:00 (matahari ☀️)`,answer:'Pagi',options:shuffle(['Pagi','Malam'])};
+}
+function genWang(max,m,t){
+    const c=coins[rand(0,Math.min(coins.length-1,state.level+1))];
+    const qty=rand(1,Math.min(5,Math.floor(max/c)||1));const ans=c*qty;
+    if(m<=1)return{type:t,prompt:`Berapa sen?<br><span style="font-size:3rem;display:block;margin:1rem 0;letter-spacing:0.5rem">${'🪙'.repeat(qty)}</span><span style="font-size:0.9rem;color:#666">(setiap satu ${c} sen)</span>`,answer:String(ans),options:genOpts(ans,100)};
+    if(m===2)return{type:2,prompt:`Berapa syiling ${c} sen kena ada?<br><span style="font-size:2rem;display:block;margin:0.5rem 0">? × 🪙 = ${ans} sen</span>`,answer:String(qty),options:genOpts(qty,10)};
+    return{type:t,prompt:`Jumlah wang:<br><span style="font-size:3rem;display:block;margin:1rem 0;letter-spacing:0.5rem">${'🪙'.repeat(qty)}</span>`,answer:String(ans),options:genOpts(ans,100)};
+}
+function genBentuk(m,t){
+    const s=shapes[rand(0,shapes.length-1)];const name=s.split(' ')[1];const emoji=s.split(' ')[0];
+    if(m<=1)return{type:t,prompt:`Apakah bentuk ini? <span style="font-size:5rem;display:block;margin:1rem 0">${emoji}</span>`,answer:name,options:shuffle(shapes.map(x=>x.split(' ')[1]).slice(0,3).concat([name]).filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3)};
+    if(m===2)return{type:2,prompt:`Bentuk <span style="font-size:4rem">${emoji}</span> dipanggil ___`,answer:name,options:shuffle(shapes.map(x=>x.split(' ')[1]).slice(0,4))};
+    const sides={'Bulatan':0,'Segi Empat':4,'Segi Tiga':3,'Segi Lima':5,'Segi Enam':6,'Berlian':4};
+    return{type:t,prompt:`Berapa sisi <span style="font-size:3rem">${emoji}</span> ${name}?`,answer:String(sides[name]||0),options:genOpts(sides[name]||0,8)};
+}
+function genOpts(correct,max){
+    const opts=new Set([String(correct)]);
+    while(opts.size<4){opts.add(String(rand(Math.max(0,correct-5),Math.min(max,correct+5))));}
+    return shuffle([...opts]);
+}
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function startTimer(){
+    updateTimerDisplay();
+    state.timerInterval=setInterval(()=>{state.timeLeft--;updateTimerDisplay();if(state.timeLeft<=0){clearInterval(state.timerInterval);endGame();}},1000);
+}
+function updateTimerDisplay(){
+    const m=Math.floor(state.timeLeft/60);const s=state.timeLeft%60;
+    document.getElementById('timer-display').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function updateStars(){document.getElementById('star-count').textContent=state.stars;}
+
+function showQuestion(){
+    if(state.current>=10){endGame();return;}
+    const q=state.questions[state.current];
+    const area=document.getElementById('question-area');
+    document.getElementById('question-num').textContent=`${state.current+1}/10`;
+    document.getElementById('progress-bar').style.width=`${(state.current/10)*100}%`;
+    let html=`<div class="w-full space-y-5" style="animation:slideIn 0.3s ease">
+        <div class="game-card p-5 text-center"><p class="text-xl font-bold text-gray-800 leading-relaxed">${q.prompt}</p></div>
+        <div class="game-card p-5">`;
+    if(q.type===0){
+        html+=`<div class="drop-zone mx-auto w-48 flex items-center justify-center text-pink-300 text-base p-4 mb-4" id="drop-target" data-answer="${q.answer}">Letak jawapan</div>`;
+        html+=`<div class="grid grid-cols-4 gap-3 justify-items-center">`;
+        q.options.forEach(o=>{html+=`<div class="drag-item answer-btn text-center" draggable="true" data-value="${o}">${o}</div>`;});
+        html+=`</div>`;
+    } else if(q.type===1){
+        html+=`<div class="grid grid-cols-4 gap-3 justify-items-center">`;
+        q.options.forEach(o=>{html+=`<button class="answer-btn w-full" data-value="${o}" onclick="checkMatch(this,'${q.answer}')">${o}</button>`;});
+        html+=`</div>`;
+    } else {
+        html+=`<div class="flex items-center justify-center gap-3 mb-3">
+            <input type="text" id="fill-input" class="w-28 text-center text-2xl font-bold border-b-4 border-pink-400 outline-none bg-transparent py-2" autocomplete="off">
+            <button onclick="checkFill('${q.answer}')" class="bg-pink-500 text-white px-5 py-2 rounded-xl font-bold hover:bg-pink-600 transition-colors">✓</button>
+        </div>`;
+        if(q.options){html+=`<p class="text-sm text-gray-400 text-center">Petunjuk: ${q.options.join(', ')}</p>`;}
+    }
+    html+=`</div></div>`;
+    area.innerHTML=html;
+    if(q.type===0)setupDragDrop();
+    if(q.type===2)setTimeout(()=>document.getElementById('fill-input')?.focus(),100);
+}
+
+function setupDragDrop(){
+    const items=document.querySelectorAll('.drag-item');
+    const target=document.getElementById('drop-target');
+    items.forEach(item=>{
+        item.addEventListener('dragstart',e=>{e.dataTransfer.setData('text',item.dataset.value);item.style.opacity='0.5';});
+        item.addEventListener('dragend',()=>{item.style.opacity='1';});
+        let clone;
+        item.addEventListener('touchstart',e=>{
+            const t=e.touches[0];clone=item.cloneNode(true);clone.style.position='fixed';clone.style.zIndex='1000';clone.style.pointerEvents='none';
+            clone.style.left=t.clientX-30+'px';clone.style.top=t.clientY-20+'px';document.body.appendChild(clone);item.style.opacity='0.5';
+        });
+        item.addEventListener('touchmove',e=>{
+            e.preventDefault();const t=e.touches[0];if(clone){clone.style.left=t.clientX-30+'px';clone.style.top=t.clientY-20+'px';}
+            const el=document.elementFromPoint(t.clientX,t.clientY);
+            if(el&&el.id==='drop-target')el.classList.add('over');else target.classList.remove('over');
+        },{passive:false});
+        item.addEventListener('touchend',e=>{
+            if(clone){clone.remove();clone=null;}item.style.opacity='1';
+            const t=e.changedTouches[0];const el=document.elementFromPoint(t.clientX,t.clientY);
+            if(el&&el.id==='drop-target')handleDrop(item.dataset.value,target.dataset.answer);
+        });
+    });
+    target.addEventListener('dragover',e=>{e.preventDefault();target.classList.add('over');});
+    target.addEventListener('dragleave',()=>target.classList.remove('over'));
+    target.addEventListener('drop',e=>{e.preventDefault();target.classList.remove('over');handleDrop(e.dataTransfer.getData('text'),target.dataset.answer);});
+}
+
+function handleDrop(val,answer){if(val===answer)correct();else wrong();}
+function checkMatch(btn,answer){if(btn.dataset.value===answer)correct();else{btn.classList.add('wrong-flash');btn.disabled=true;setTimeout(()=>btn.classList.remove('wrong-flash'),600);}}
+function checkFill(answer){const v=document.getElementById('fill-input').value.trim();if(v===answer)correct();else{document.getElementById('fill-input').classList.add('wrong-flash');setTimeout(()=>document.getElementById('fill-input').classList.remove('wrong-flash'),600);}}
+
+function showFeedback(isCorrect){
+    const container=document.getElementById('feedback-container');
+    const msg=document.createElement('div');
+    msg.style.cssText='pointer-events:all;text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-radius:1.5rem;box-shadow:0 10px 40px rgba(0,0,0,0.12);animation:slideIn 0.3s ease;border:3px solid '+(isCorrect?'#22c55e':'#ef4444');
+    msg.innerHTML=isCorrect?'<div style="font-size:3rem">✓</div><div style="font-size:1.2rem;font-weight:bold;color:#22c55e">Betul! 🎉</div>':'<div style="font-size:3rem">✗</div><div style="font-size:1.2rem;font-weight:bold;color:#ef4444">Salah!</div>';
+    container.innerHTML='';container.appendChild(msg);
+    setTimeout(()=>msg.remove(),1200);
+}
+
+function correct(){
+    state.stars++;updateStars();showFeedback(true);launchFireworks();
+    setTimeout(()=>{state.current++;showQuestion();},1300);
+}
+function wrong(){showFeedback(false);}
+
+function launchFireworks(){
+    const container=document.getElementById('firework-container');
+    for(let f=0;f<3;f++){
+        const fw=document.createElement('div');fw.className='firework';
+        fw.style.left=rand(20,80)+'%';fw.style.top=rand(20,60)+'%';
+        const colors=['#ec4899','#f59e0b','#10b981','#8b5cf6','#06b6d4','#ef4444'];
+        for(let i=0;i<12;i++){
+            const p=document.createElement('div');p.className='firework-particle';
+            const angle=(i/12)*360;const dist=rand(40,90);
+            p.style.setProperty('--tx',Math.cos(angle*Math.PI/180)*dist+'px');
+            p.style.setProperty('--ty',Math.sin(angle*Math.PI/180)*dist+'px');
+            p.style.background=colors[rand(0,colors.length-1)];fw.appendChild(p);
+        }
+        container.appendChild(fw);setTimeout(()=>fw.remove(),1200);
+    }
+}
+
+async function endGame(){
+    clearInterval(state.timerInterval);showScreen('result-screen');
+    document.getElementById('result-name').textContent=state.name;
+    document.getElementById('result-score').textContent=`Markah: ${state.stars}/10 (${Math.round(state.stars/10*100)}%)`;
+    launchFireworks();
+    const levelNames={1:'Tahap 1',2:'Tahap 2',3:'Tahap 3&4'};
+    if(allScores.length<999){
+        await window.dataSdk.create({player_name:state.name,score:state.stars,level:levelNames[state.level]||'',subject:state.subject,played_at:new Date().toISOString()});
+    }
+}
+function resetGame(){showScreen('welcome-screen');}
+document.addEventListener('DOMContentLoaded',()=>lucide.createIcons());
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a17bd42ce3afa84a',t:'MTc4MzQ3OTUyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
